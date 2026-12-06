@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/Ahmwajih/giz-pulse/main/media/icon.png" alt="Git Pulse AI" width="96" height="96" />
+  <img src="https://raw.githubusercontent.com/Ahmwajih/git-pulse/main/media/icon.png" alt="Git Pulse AI" width="96" height="96" />
 
   <h1>Git Pulse AI</h1>
 
@@ -25,7 +25,7 @@ Heavy Git suites often eat `150–400 MB` of RAM with background blame overlays 
 
 ## See It in Action
 
-![Git Pulse AI — Branch Sync, Pre-Commit Guard, AI Commit Composer & Staging](https://raw.githubusercontent.com/Ahmwajih/giz-pulse/main/media/dashboard-preview.png)
+![Git Pulse AI — Branch Sync, Pre-Commit Guard, AI Commit Composer & Staging](https://raw.githubusercontent.com/Ahmwajih/git-pulse/main/media/dashboard-preview.png)
 
 ---
 

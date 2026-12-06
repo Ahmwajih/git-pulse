@@ -7,7 +7,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Ahmwajih/giz-pulse.git"
+    "url": "https://github.com/Ahmwajih/git-pulse.git"
   },
   "icon": "media/icon.png",
   "engines": {
@@ -126,7 +126,7 @@
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
     "test": "npm run compile && node test/runTests.js",
-    "package": "vsce package --baseImagesUrl https://raw.githubusercontent.com/Ahmwajih/giz-pulse/main"
+    "package": "vsce package --baseImagesUrl https://raw.githubusercontent.com/Ahmwajih/git-pulse/main"
   },
   "devDependencies": {
     "@types/node": "^20.17.0",
