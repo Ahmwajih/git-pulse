@@ -1,0 +1,137 @@
+{
+  "name": "git-pulse-ai",
+  "displayName": "Git Pulse AI — Privacy-First Git Stage, Pre-Commit & Local CLI Commit",
+  "description": "100% local, ultra-fast (< 15 MB RAM), zero-dependency Git stage, .gitignore guard, pre-commit secret scanner, and AI commit/push manager. No cloud backend—uses your own local Codex, Claude Code, or Gemini CLI (with secret redaction) or 100% offline mode.",
+  "version": "1.0.1",
+  "publisher": "bensmida",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ahmwajih/giz-pulse.git"
+  },
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other",
+    "Machine Learning"
+  ],
+  "keywords": [
+    "git",
+    "commit",
+    "ai commit",
+    "codex",
+    "claude code",
+    "gemini cli",
+    "gitignore",
+    "pre-commit",
+    "secret scanner",
+    "privacy"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "External AI CLI execution and repository git hooks are paused in untrusted workspaces."
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "git-pulse-bar",
+          "title": "Git Pulse AI",
+          "icon": "media/activity-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "git-pulse-bar": [
+        {
+          "type": "webview",
+          "id": "git-pulse.dashboard",
+          "name": "Git & AI Commit"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "git-pulse.refresh",
+        "title": "Git Pulse: Refresh Git Status",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "git-pulse.generateCommit",
+        "title": "Git Pulse: Suggest Commit Message",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "git-pulse.openDashboard",
+        "title": "Git Pulse: Open Git & Commit Manager",
+        "icon": "$(git-branch)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "git-pulse.generateCommit",
+          "when": "view == git-pulse.dashboard",
+          "group": "navigation@1"
+        },
+        {
+          "command": "git-pulse.refresh",
+          "when": "view == git-pulse.dashboard",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Git Pulse AI",
+      "properties": {
+        "gitPulse.aiProvider": {
+          "type": "string",
+          "enum": ["auto", "codex", "claude", "gemini", "offline"],
+          "default": "auto",
+          "description": "Local AI CLI to invoke over stdin for commit suggestions, or 'offline' for deterministic zero-CLI mode."
+        },
+        "gitPulse.commitStyle": {
+          "type": "string",
+          "enum": ["conventional", "concise", "detailed"],
+          "default": "conventional",
+          "description": "Preferred commit message formatting style."
+        },
+        "gitPulse.privacyRedactSecrets": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically redact secrets, API keys, tokens, and .env values from diffs before passing them to your local AI CLI."
+        },
+        "gitPulse.runPreCommitCheck": {
+          "type": "boolean",
+          "default": true,
+          "description": "Scan staged changes for leaked secrets, conflict markers, and unignored sensitive files before committing."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node test/runTests.js",
+    "package": "vsce package --baseImagesUrl https://raw.githubusercontent.com/Ahmwajih/giz-pulse/main"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^3.2.1",
+    "typescript": "^5.7.2"
+  }
+}
